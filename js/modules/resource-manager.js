@@ -23,9 +23,9 @@
       Object.values(app.textureCache||{}).forEach(texture=>texture.dispose());
       if(app.getGlowTexture)app.getGlowTexture().dispose();
       if(engine.controls)engine.controls.dispose();
-      if(engine.renderer){engine.renderer.dispose();engine.renderer.forceContextLoss();}
+      if(engine.renderer){engine.renderer.setAnimationLoop(null);engine.renderer.dispose();engine.renderer.forceContextLoss();}
     },
     getRendererInfo(){return engine.renderer?engine.renderer.info.memory:null;}
   };
-  global.addEventListener('pagehide',()=>app.resourceManager.dispose(),{once:true});
+  global.addEventListener('pagehide',event=>{if(!event.persisted)app.resourceManager.dispose();},{once:true});
 })(window);
