@@ -8,25 +8,32 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="scene"></canvas>
+  <a class="skip-link" href="#sidebar">Pular para a navegação</a>
+  <canvas id="scene" tabindex="0" role="img" aria-label="Universo tridimensional interativo. Use os controles de navegação para explorar os objetos."></canvas>
 
   <header id="topbar">
     <div class="brand">🌌 COSMOS EXPLORER</div>
-    <nav id="breadcrumb"></nav>
+    <nav id="breadcrumb" aria-label="Caminho de navegação"></nav>
   </header>
 
   <aside id="sidebar">
     <h2 id="sidebar-title">Explorar</h2>
-    <div id="nav-tree"></div>
+    <div id="nav-tree" aria-label="Objetos disponíveis"></div>
   </aside>
 
   <aside id="infopanel">
-    <button class="info-close" id="info-close">×</button>
+    <button class="info-close" id="info-close" type="button" aria-label="Fechar painel de informações">×</button>
     <div id="info-content"></div>
   </aside>
 
   <div id="hint">🖱️ <b>Arraste</b> para orbitar · <b>Scroll</b> para zoom · <b>Clique</b> em um objeto</div>
-  <button id="quizbtn">🎯 Desafio Cósmico</button>
+  <div id="feature-toolbar" role="toolbar" aria-label="Ferramentas educacionais">
+    <button id="tourbtn" type="button">🧭 Tour guiado</button>
+    <button id="comparebtn" type="button">📏 Comparar tamanhos</button>
+    <button id="timelinebtn" type="button">🕰️ Linha do tempo</button>
+    <button id="languagebtn" type="button" aria-label="Mudar idioma">EN</button>
+  </div>
+  <button id="quizbtn" type="button">🎯 Desafio Cósmico</button>
 
   <div id="modal"><div class="modal-card" id="modal-card"></div></div>
 
@@ -39,5 +46,11 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="js/script.js"></script>
+<script src="js/modules/astronomy-data.js"></script>
+<script src="js/modules/camera-manager.js"></script>
+<script src="js/modules/resource-manager.js"></script>
+<script src="js/modules/education.js"></script>
+<script src="js/modules/accessibility.js"></script>
+<script src="js/modules/app-enhancements.js"></script>
 </body>
 </html>

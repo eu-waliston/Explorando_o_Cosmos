@@ -5,6 +5,7 @@
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-blue)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-black?logo=three.js)
+![Testes](https://img.shields.io/badge/testes-node--test-green)
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
@@ -56,8 +57,8 @@ O projeto é **100% estático** — não requer build, dependências ou servidor
 ### Método 1: Abrir diretamente
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/cosmos-explorer.git
-cd cosmos-explorer
+git clone https://github.com/eu-waliston/Explorando_o_Cosmos.git
+cd Explorando_o_Cosmos
 
 # Abra o arquivo index.html no navegador
 ```
@@ -79,12 +80,22 @@ Acesse `http://localhost:8000`.
 ## 🗂️ Estrutura do Projeto
 
 ```
-cosmos-explorer/
-├── index.html          # Aplicação completa (HTML + CSS + JS)
-└── README.md
+Explorando_o_Cosmos/
+├── index.html
+├── css/style.css
+├── js/script.js                 # Motor e integração principal
+├── js/modules/
+│   ├── astronomy-data.js        # Catálogo astronômico expandido
+│   ├── camera-manager.js
+│   ├── resource-manager.js
+│   ├── education.js
+│   ├── accessibility.js
+│   └── app-enhancements.js
+├── tests/smoke.test.js
+└── .github/workflows/ci.yml
 ```
 
-O código-fonte está **intencionalmente em um único arquivo** para facilitar o uso em ambientes educacionais (escolas, oficinas, workshops), permitindo que alunos copiem e modifiquem o projeto rapidamente.
+A aplicação mantém execução estática, mas organiza os recursos evolutivos em módulos independentes para facilitar manutenção e expansão.
 
 ### Organização interna do código
 
@@ -174,6 +185,17 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 
 ---
 
+## 🧭 Recursos desta evolução
+
+- Picking de galáxias, sistemas, planetas e luas.
+- Câmera e recursos WebGL com limites de pixel ratio e descarte no encerramento da página.
+- Catálogo ampliado com Nuvens de Magalhães, galáxias anãs, Sirius, TRAPPIST-1, Sagitário A* e nebulosas.
+- Tour guiado, narração por síntese de voz, comparador de raios visuais e linha do tempo cosmológica.
+- Navegação por teclado, foco visível, rótulos acessíveis, opção de movimento reduzido e layout móvel aprimorado.
+- Alternância de idioma para os principais controles da interface (PT-BR/EN).
+
+> Nota científica: tamanhos e posições no espaço 3D são representações didáticas, não modelos em escala. As fontes individuais disponíveis acompanham os objetos que possuem referências específicas.
+
 ## 🗺️ Roadmap
 
 ### ✅ Já implementado
@@ -212,7 +234,7 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 | **OrbitControls** | Controle de câmera orbital |
 | **Canvas 2D API** | Geração de texturas procedurais |
 
-Tudo carregado via CDN — **sem `npm install`**, **sem build step**.
+Three.js continua carregado via CDN. Os módulos do projeto não exigem build. Para executar os testes de integridade dos dados: `node --test tests/smoke.test.js`.
 
 ---
 
@@ -297,9 +319,8 @@ copies or substantial portions of the Software.
 
 ## 👨‍🚀 Autor
 
-**Seu Nome**
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
-- LinkedIn: [seu-perfil](https://linkedin.com/in/seu-perfil)
+**Waliston Eurípedes**
+- GitHub: [@eu-waliston](https://github.com/eu-waliston)
 
 ---
 
