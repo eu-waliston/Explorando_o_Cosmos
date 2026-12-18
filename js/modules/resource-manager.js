@@ -13,9 +13,17 @@
     dispose(){
       if(disposed)return;disposed=true;
       engine.clearContent();
-      if(engine.controls){engine.controls.dispose();}
+      engine.scene.traverse(object=>{
+        if(object.geometry)object.geometry.dispose();
+        if(object.material){
+          const materials=Array.isArray(object.material)?object.material:[object.material];
+          materials.forEach(material=>material.dispose());
+        }
+      });
+      Object.values(app.textureCache||{}).forEach(texture=>texture.dispose());
+      if(app.getGlowTexture)app.getGlowTexture().dispose();
+      if(engine.controls)engine.controls.dispose();
       if(engine.renderer){engine.renderer.dispose();engine.renderer.forceContextLoss();}
-      Object.values(global.CosmosTextureCache||{}).forEach(t=>t.dispose&&t.dispose());
     },
     getRendererInfo(){return engine.renderer?engine.renderer.info.memory:null;}
   };

@@ -1246,4 +1246,4 @@ function init() {
 init();
 
 /* Exposição para expansão / debug */
-window.Cosmos = { GALAXIES, SYSTEMS, BODIES, engine, state, goHome, goGalaxy, goSystem, selectBody, renderNav, renderBreadcrumb, QUIZ };
+window.Cosmos = { GALAXIES, SYSTEMS, BODIES, engine, state, goHome, goGalaxy, goSystem, selectBody, renderNav, renderBreadcrumb, QUIZ, textureCache, getGlowTexture };
