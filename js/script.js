@@ -937,6 +937,9 @@ function showInfo(body) {
     ).join('');
 
     const factsHtml = (body.facts || []).map(f => `<div class="fact">${f}</div>`).join('');
+    const sourcesHtml = (body.sources || []).map(source =>
+        `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label || 'Fonte científica'} ↗</a>`
+    ).join('');
 
     el.innerHTML = `
     <div class="info-title">${body.name}</div>
@@ -944,6 +947,7 @@ function showInfo(body) {
     <div class="info-desc">${body.description}</div>
     ${statsHtml ? `<div class="info-stats">${statsHtml}</div>` : ''}
     ${factsHtml ? `<div class="facts-title">Curiosidades</div>${factsHtml}` : ''}
+    ${sourcesHtml ? `<div class="facts-title">Fontes científicas</div><div class="source-list">${sourcesHtml}</div>` : ''}
   `;
     $('infopanel').classList.add('open');
 }

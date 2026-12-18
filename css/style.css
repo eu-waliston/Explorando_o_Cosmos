@@ -622,3 +622,8 @@ button:focus-visible, a:focus-visible, .nav-item:focus-visible, #scene:focus-vis
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.source-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.source-link { color: var(--accent-2); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.source-link:hover { color: #fff; }
+#speak-info { margin-top: 14px; padding: 9px 12px; font-size: 12px; }

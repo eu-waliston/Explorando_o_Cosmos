@@ -76,6 +76,13 @@
   SYSTEMS.trappist={id:'trappist',galaxyId:'milky-way',name:'Sistema TRAPPIST-1',starId:'trappist-star',description:'Sistema compacto com sete exoplanetas conhecidos.',bodies:['trappist-star',...trappistPlanets.map(x=>'trappist-'+x)]};
   SYSTEMS['deep-space']={id:'deep-space',galaxyId:'milky-way',name:'Objetos do espaço profundo',starId:'sagittarius-a-star',description:'Modelos didáticos de um buraco negro supermassivo e nebulosas.',bodies:['sagittarius-a-star','orion-nebula','crab-nebula']};
   GALAXIES['milky-way'].systems.push('sirius','trappist','deep-space');
+  const sourceMap = {"mercurio":"https://science.nasa.gov/mercury/","venus":"https://science.nasa.gov/venus/","terra":"https://science.nasa.gov/earth/","marte":"https://science.nasa.gov/mars/","jupiter":"https://science.nasa.gov/jupiter/","saturno":"https://science.nasa.gov/saturn/","urano":"https://science.nasa.gov/uranus/","netuno":"https://science.nasa.gov/neptune/","sol":"https://science.nasa.gov/sun/","proxima":"https://exoplanets.nasa.gov/","proxima-b":"https://science.nasa.gov/exoplanets/","proxima-c":"https://science.nasa.gov/exoplanets/"};
+  Object.entries(sourceMap).forEach(([id,url]) => {
+    if (BODIES[id] && !BODIES[id].sources) BODIES[id].sources=[{label:'NASA Science',url}];
+  });
+  Object.values(GALAXIES).forEach(galaxy => {
+    if (!galaxy.sources) galaxy.sources=[{label:'NASA — Galáxias',url:'https://science.nasa.gov/universe/galaxies/'}];
+  });
   global.Cosmos.MOONS = Object.values(BODIES).flatMap(parent=>(parent.moons||[]).map(m=>({...m,id:m.id||parent.id+':'+m.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'),parentBodyId:parent.id})));
   global.Cosmos.DATA_SOURCES = {
     'solar-system':'https://science.nasa.gov/solar-system/',

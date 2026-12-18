@@ -37,6 +37,17 @@
   });
   app.accessibility={speak,stop(){if(global.speechSynthesis)global.speechSynthesis.cancel();}};
   const originalShowInfo=global.showInfo;
-  global.showInfo=function(body){originalShowInfo(body);const panel=document.getElementById('infopanel');panel.setAttribute('aria-label','Informações sobre '+body.name);};
+  global.showInfo=function(body){
+    originalShowInfo(body);
+    const panel=document.getElementById('infopanel');
+    panel.setAttribute('aria-label','Informações sobre '+body.name);
+    let button=document.getElementById('speak-info');
+    if(!button){
+      button=document.createElement('button');button.id='speak-info';button.type='button';button.className='btn-primary';
+      button.textContent='🔊 Ouvir descrição';
+      document.getElementById('info-content').appendChild(button);
+    }
+    button.onclick=()=>speak([body.name,body.type,body.description,...Object.entries(body.stats||{}).map(([key,value])=>key+': '+value),...(body.facts||[])].join('. '));
+  };
   document.getElementById('info-close').addEventListener('click',()=>app.accessibility.stop());
 })(window);
