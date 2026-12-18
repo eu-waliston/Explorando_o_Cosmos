@@ -66,6 +66,6 @@ test('os sete planetas TRAPPIST-1 têm parâmetros físicos positivos e fonte', 
 });
 test('fontes do catálogo usam HTTPS', () => {
   for (const object of [...Object.values(GALAXIES), ...Object.values(BODIES)]) {
-    for (const source of object.sources || []) assert.match(source.url, /^https:\\/\\//);
+    for (const source of object.sources || []) assert.equal(new URL(source.url).protocol, 'https:');
   }
 });
