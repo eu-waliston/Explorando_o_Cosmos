@@ -15,5 +15,5 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           find js -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Run astronomy data tests
-        run: node --test tests/smoke.test.js
+      - name: Run project tests
+        run: node --test tests/*.test.js
