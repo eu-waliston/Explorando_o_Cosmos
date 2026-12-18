@@ -914,6 +914,7 @@ function selectBody(bodyId) {
     const b = BODIES[bodyId];
     if (!b) return;
     state.bodyId = bodyId;
+    state.moonId = null;
     showInfo(b);
     renderNav();
     renderBreadcrumb();
@@ -1237,4 +1238,4 @@ function init() {
 init();
 
 /* Exposição para expansão / debug */
-window.Cosmos = { GALAXIES, SYSTEMS, BODIES, engine, state, goHome, goGalaxy, goSystem };
+window.Cosmos = { GALAXIES, SYSTEMS, BODIES, engine, state, goHome, goGalaxy, goSystem, selectBody, renderNav, renderBreadcrumb, QUIZ };

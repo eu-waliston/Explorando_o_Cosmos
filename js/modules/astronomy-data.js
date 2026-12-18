@@ -74,7 +74,7 @@
     sources:[{label:'NASA Chandra',url:'https://chandra.harvard.edu/'}]});
   SYSTEMS.sirius={id:'sirius',galaxyId:'milky-way',name:'Sistema Sirius',starId:'sirius',description:'Sistema estelar binário próximo, com Sirius A e Sirius B.',bodies:['sirius','sirius-b']};
   SYSTEMS.trappist={id:'trappist',galaxyId:'milky-way',name:'Sistema TRAPPIST-1',starId:'trappist-star',description:'Sistema compacto com sete exoplanetas conhecidos.',bodies:['trappist-star',...trappistPlanets.map(x=>'trappist-'+x)]};
-  SYSTEMS.deep-space={id:'deep-space',galaxyId:'milky-way',name:'Objetos do espaço profundo',starId:'sagittarius-a-star',description:'Modelos didáticos de um buraco negro supermassivo e nebulosas.',bodies:['sagittarius-a-star','orion-nebula','crab-nebula']};
+  SYSTEMS['deep-space']={id:'deep-space',galaxyId:'milky-way',name:'Objetos do espaço profundo',starId:'sagittarius-a-star',description:'Modelos didáticos de um buraco negro supermassivo e nebulosas.',bodies:['sagittarius-a-star','orion-nebula','crab-nebula']};
   GALAXIES['milky-way'].systems.push('sirius','trappist','deep-space');
   global.Cosmos.MOONS = Object.values(BODIES).flatMap(parent=>(parent.moons||[]).map(m=>({...m,id:m.id||parent.id+':'+m.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'),parentBodyId:parent.id})));
   global.Cosmos.DATA_SOURCES = {
