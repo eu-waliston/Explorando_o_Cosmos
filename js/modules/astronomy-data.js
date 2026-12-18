@@ -95,6 +95,7 @@
   GALAXIES['milky-way'].sources=[{label:'NASA Science — centro da Via Láctea',url:'https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/'}];
   GALAXIES.andromeda.sources=[{label:'NASA Hubble — Messier 31',url:'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/'}];
   GALAXIES.triangulum.sources=[{label:'NASA Hubble — Messier 33',url:'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/'}];
+  GALAXIES.triangulum.stats=GALAXIES.triangulum.stats||{};
   GALAXIES.triangulum.stats['Diâmetro']='~50.000 anos-luz';
   BODIES.sirius.sources=[{label:'SIMBAD — Sirius',url:'https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Sirius'}];
   BODIES['sirius-b'].sources=[{label:'SIMBAD — Sirius B',url:'https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Sirius%20B'}];
