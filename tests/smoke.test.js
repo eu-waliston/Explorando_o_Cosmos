@@ -45,3 +45,27 @@ test('conteúdo expandido inclui galáxias satélites e objetos profundos', () =
   assert.equal(BODIES['sagittarius-a-star'].type, 'Buraco Negro Supermassivo');
   assert.ok(SYSTEMS.trappist);
 });
+
+test('entradas controversas são explicitamente identificadas', () => {
+  assert.equal(GALAXIES['canis-major-dwarf'].dataQuality.status, 'debated');
+  assert.match(GALAXIES['canis-major-dwarf'].type, /debatida/i);
+});
+test('galáxias adicionadas possuem fontes específicas ou ressalvas de precisão', () => {
+  for (const id of ['large-magellanic-cloud','small-magellanic-cloud','ngc-185','ngc-147']) {
+    assert.ok(GALAXIES[id].sources && GALAXIES[id].sources.length, id);
+    assert.ok(GALAXIES[id].dataQuality, id);
+  }
+});
+test('os sete planetas TRAPPIST-1 têm parâmetros físicos positivos e fonte', () => {
+  for (const suffix of ['b','c','d','e','f','g','h']) {
+    const planet = BODIES['trappist-'+suffix];
+    assert.ok(planet.physical.radiusEarth > 0);
+    assert.ok(planet.physical.orbitalPeriodDays > 0);
+    assert.ok(planet.sources.some(source => source.url.includes('exoplanetarchive.ipac.caltech.edu')));
+  }
+});
+test('fontes do catálogo usam HTTPS', () => {
+  for (const object of [...Object.values(GALAXIES), ...Object.values(BODIES)]) {
+    for (const source of object.sources || []) assert.match(source.url, /^https:\\/\\//);
+  }
+});
