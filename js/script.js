@@ -451,7 +451,7 @@ class CosmosEngine {
         this.canvas.addEventListener('pointerup', e => this._onUp(e));
         addEventListener('resize', () => this._resize());
 
-        this._loop();
+        this.renderer.setAnimationLoop(() => this._loop());
     }
 
     _addLights() {
@@ -822,8 +822,8 @@ class CosmosEngine {
     }
 
     _loop() {
-        requestAnimationFrame(() => this._loop());
         const dt = Math.min(this.clock.getDelta(), 0.06);
+        if (document.hidden) return;
 
         // Voo suave
         if (this.fly) {
@@ -1164,6 +1164,7 @@ function openQuiz() {
 function renderQuiz() {
     const card = $('modal-card');
     if (quizIndex >= QUIZ.length) {
+        if (window.Cosmos && window.Cosmos.progress) window.Cosmos.progress.recordQuiz({ score: quizScore, total: QUIZ.length });
         card.innerHTML = `
       <h3>🎉 Desafio concluído!</h3>
       <p class="q-sub">Você acertou ${quizScore} de ${QUIZ.length} perguntas.</p>
