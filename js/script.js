@@ -580,7 +580,9 @@ class CosmosEngine {
                 new THREE.MeshBasicMaterial({ color: 0x6ea8ff })
             );
             marker.position.set(150, 12, 90);
+            marker.userData = { kind: 'system', systemId: 'solar' };
             this.content.add(marker);
+            this.pickables.push(marker);
             const ring = new THREE.Mesh(
                 new THREE.RingGeometry(11, 14, 32),
                 new THREE.MeshBasicMaterial({ color: 0x6ea8ff, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
@@ -749,6 +751,13 @@ class CosmosEngine {
                         })
                     );
                     mMesh.position.x = m.distance;
+                    mMesh.userData = {
+                        kind: 'moon',
+                        moonId: m.id || (body.id + ':' + m.name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')),
+                        parentBodyId: body.id,
+                        moon: m
+                    };
+                    this.pickables.push(mMesh);
                     mPivot.add(mMesh);
 
                     // Órbita da lua (linha)
@@ -868,7 +877,7 @@ const $ = id => document.getElementById(id);
 
 /* ══════════ NAVEGAÇÃO ══════════ */
 function goHome() {
-    state.view = 'home'; state.galaxyId = null; state.systemId = null; state.bodyId = null;
+    state.view = 'home'; state.galaxyId = null; state.systemId = null; state.bodyId = null; state.moonId = null;
     closeInfo();
     engine.buildLocalGroup();
     engine.onPick = (u) => { if (u.kind === 'galaxy') goGalaxy(u.bodyId); };
@@ -878,19 +887,25 @@ function goHome() {
 function goGalaxy(galaxyId) {
     const g = GALAXIES[galaxyId];
     if (!g) return;
-    state.view = 'galaxy'; state.galaxyId = galaxyId; state.systemId = null; state.bodyId = null;
+    state.view = 'galaxy'; state.galaxyId = galaxyId; state.systemId = null; state.bodyId = null; state.moonId = null;
     closeInfo();
     engine.buildGalaxy(g);
-    engine.onPick = null;
+    engine.onPick = (u) => {
+        if (u.kind === 'system' && SYSTEMS[u.systemId]) goSystem(u.systemId);
+        else if (u.kind === 'galaxy' && GALAXIES[u.bodyId]) goGalaxy(u.bodyId);
+    };
     renderNav(); renderBreadcrumb();
 }
 
 function goSystem(systemId) {
     const s = SYSTEMS[systemId];
     if (!s) return;
-    state.view = 'system'; state.galaxyId = s.galaxyId; state.systemId = systemId; state.bodyId = null;
+    state.view = 'system'; state.galaxyId = s.galaxyId; state.systemId = systemId; state.bodyId = null; state.moonId = null;
     engine.buildSystem(s);
-    engine.onPick = (u) => { if (u.kind === 'body') selectBody(u.bodyId); };
+    engine.onPick = (u) => {
+        if (u.kind === 'body') selectBody(u.bodyId);
+        else if (u.kind === 'moon') selectMoon(u.moonId, u.parentBodyId, u.moon);
+    };
     renderNav(); renderBreadcrumb();
 }
 
@@ -951,6 +966,7 @@ function showGalaxyInfo(g) {
 function closeInfo() {
     $('infopanel').classList.remove('open');
     state.bodyId = null;
+    state.moonId = null;
 }
 
 /* ══════════ RENDERIZAÇÃO DA NAVEGAÇÃO ══════════ */
@@ -1024,6 +1040,14 @@ function renderNav() {
       `;
             item.onclick = () => selectBody(bid);
             tree.appendChild(item);
+            (b.moons || []).forEach(moon => {
+                const moonItem = document.createElement('button');
+                moonItem.type = 'button';
+                moonItem.className = 'nav-item nav-moon' + (state.moonId && state.moonId.endsWith(moon.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) ? ' active' : '');
+                moonItem.innerHTML = '<span class="dot" style="background:#aebbd0"></span><span class="label">↳ ' + moon.name + '<span class="sub">Lua de ' + b.name + '</span></span>';
+                moonItem.onclick = () => selectMoon(moon.id || (b.id + ':' + moon.name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')), b.id, moon);
+                tree.appendChild(moonItem);
+            });
         });
         const back = document.createElement('div');
         back.className = 'nav-item';
@@ -1051,6 +1075,11 @@ function renderBreadcrumb() {
     }
     if (state.bodyId) {
         parts.push({ label: BODIES[state.bodyId].name, action: null });
+    }
+    if (state.moonId) {
+        const moon = Object.values(BODIES).flatMap(body => (body.moons || []).map(item => ({ ...item, parentBodyId: body.id })))
+            .find(item => item.id === state.moonId || (item.parentBodyId + ':' + item.name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')) === state.moonId);
+        if (moon) parts.push({ label: moon.name, action: null });
     }
 
     parts.forEach((p, i) => {

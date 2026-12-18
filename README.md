@@ -84,7 +84,7 @@ cosmos-explorer/
 └── README.md
 ```
 
-O código-fonte está **intencionalmente em um único arquivo** para facilitar o uso em ambientes educacionais (escolas, oficinas, workshops), permitindo que alunos copiem e modifiquem o projeto rapidamente.
+A aplicação mantém execução estática, mas organiza os recursos evolutivos em módulos independentes para facilitar manutenção e expansão.
 
 ### Organização interna do código
 
@@ -174,7 +174,7 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 
 ---
 
-## 🗺️ Roadmap
+## 🧭 Recursos desta evolução\n\n- Picking de galáxias, sistemas, planetas e luas.\n- Câmera e recursos WebGL com limites de pixel ratio e descarte no encerramento da página.\n- Catálogo ampliado com Nuvens de Magalhães, galáxias anãs, Sirius, TRAPPIST-1, Sagitário A* e nebulosas.\n- Tour guiado, narração por síntese de voz, comparador de raios visuais e linha do tempo cosmológica.\n- Navegação por teclado, foco visível, rótulos acessíveis, opção de movimento reduzido e layout móvel aprimorado.\n- Alternância de idioma para os principais controles da interface (PT-BR/EN).\n\n> Nota científica: tamanhos e posições no espaço 3D são representações didáticas, não modelos em escala. As fontes individuais disponíveis acompanham os objetos que possuem referências específicas.\n\n## 🗺️ Roadmap
 
 ### ✅ Já implementado
 - [x] Motor 3D com Three.js
@@ -212,7 +212,7 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 | **OrbitControls** | Controle de câmera orbital |
 | **Canvas 2D API** | Geração de texturas procedurais |
 
-Tudo carregado via CDN — **sem `npm install`**, **sem build step**.
+Three.js continua carregado via CDN. Os módulos do projeto não exigem build. Para executar os testes de integridade dos dados: `node --test tests/smoke.test.js`.
 
 ---
 
