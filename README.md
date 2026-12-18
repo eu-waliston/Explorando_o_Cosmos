@@ -185,7 +185,7 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 
 ---
 
-## 🧭 Recursos desta evolução
+## 🧭 Recursos da evolução 2.0
 
 - Picking de galáxias, sistemas, planetas e luas.
 - Câmera e recursos WebGL com limites de pixel ratio e descarte no encerramento da página.
@@ -193,6 +193,10 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 - Tour guiado, narração por síntese de voz, comparador de raios visuais e linha do tempo cosmológica.
 - Navegação por teclado, foco visível, rótulos acessíveis, opção de movimento reduzido e layout móvel aprimorado.
 - Alternância de idioma para os principais controles da interface (PT-BR/EN).
+- Modo de realidade virtual WebXR opcional em navegadores e dispositivos compatíveis.
+- Progresso educacional local: objetos visitados, tours concluídos, quizzes e conquistas, sem conta ou envio de dados pessoais.
+- Consulta sob demanda ao NASA Exoplanet Archive e busca de imagens no NASA Image and Video Library.
+- Perfil de qualidade dos dados com fontes específicas, parâmetros físicos de TRAPPIST-1 e marcação explícita de objetos controversos.
 
 > Nota científica: tamanhos e posições no espaço 3D são representações didáticas, não modelos em escala. As fontes individuais disponíveis acompanham os objetos que possuem referências específicas.
 
@@ -209,17 +213,16 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 - [x] Câmera com voo suave
 - [x] Design responsivo
 
-### 🔜 Próximas entregas
-- [ ] Adicionar **Grande e Pequena Nuvem de Magalhães** (satélites da Via Láctea)
-- [ ] Adicionar **galáxias anãs satélites** (Sagitário, Draco, Ursa Minor, Canis Major)
-- [ ] Adicionar **satélites de Andrômeda** (NGC 185, NGC 147)
-- [ ] Sistema de **trilha sonora** opcional (ambiente)
-- [ ] **Modo tour guiado** com narração
-- [ ] **Comparador de tamanhos** entre astros
-- [ ] **Modo VR** (WebXR)
-- [ ] Suporte a **múltiplos idiomas** (PT-BR, EN, ES)
-- [ ] **Áudio-descrição** para acessibilidade
-- [ ] Backend opcional para salvar progresso de estudantes
+### ✅ Entregas desta evolução
+- [x] Estabilização do ciclo de renderização e do descarte de recursos.
+- [x] Compatibilidade do loop de renderização com WebXR.
+- [x] Catálogo com proveniência científica, ressalvas e classificação de incerteza.
+- [x] Tour, comparador, linha do tempo, quiz e progresso local do estudante.
+- [x] Integração sob demanda com NASA Exoplanet Archive e NASA Image and Video Library.
+- [x] Perfil adaptativo de pixel ratio, pausa de renderização em abas ocultas e métricas WebGL.
+- [ ] Testes manuais em Chrome, Firefox e Safari e validação em dispositivos com headset WebXR.
+
+> O progresso é armazenado no navegador atual e não sincroniza entre dispositivos. As consultas científicas dependem de conexão e disponibilidade dos serviços externos.
 
 ---
 
@@ -234,7 +237,7 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 | **OrbitControls** | Controle de câmera orbital |
 | **Canvas 2D API** | Geração de texturas procedurais |
 
-Three.js continua carregado via CDN. Os módulos do projeto não exigem build. Para executar os testes de integridade dos dados: `node --test tests/smoke.test.js`.
+Three.js continua carregado via CDN. Os módulos do projeto não exigem build. Para executar a suíte completa: `node --test tests/*.test.js`. O CI também verifica a sintaxe de todos os arquivos JavaScript.
 
 ---
 
@@ -282,6 +285,16 @@ Contribuições são muito bem-vindas! Para contribuir:
 
 ---
 
+## 🔌 Integrações científicas
+- **NASA Exoplanet Archive (TAP):** consulta pública de parâmetros dos sete planetas de TRAPPIST-1.
+- **NASA Image and Video Library:** pesquisa de imagens por termo, com links para os registros originais.
+- As integrações são acionadas pelo usuário, não exigem chave embutida e exibem mensagens quando a API está indisponível.
+
+## 🥽 Realidade virtual e desempenho
+- O botão WebXR aparece como disponível ou indisponível conforme o suporte do navegador/dispositivo.
+- Para experiências imersivas, use navegador compatível com WebXR e headset configurado.
+- O renderer usa `setAnimationLoop`, pixel ratio adaptativo e evita atualizar a cena quando a aba está oculta.
+
 ## 📚 Referências Científicas
 
 Os dados utilizados foram baseados em fontes como:
@@ -289,7 +302,9 @@ Os dados utilizados foram baseados em fontes como:
 - **NASA** — [Solar System Exploration](https://solarsystem.nasa.gov/)
 - **ESA** — [European Space Agency](https://www.esa.int/)
 - **IAU** — International Astronomical Union
-- **Wikipedia** — artigos sobre cada corpo celeste
+- **NASA Exoplanet Archive** — parâmetros publicados de exoplanetas
+- **NASA Hubble / NASA Science** — fichas de galáxias e objetos
+- **Wikipedia** — usada apenas como referência secundária quando aplicável
 
 > ⚠️ Alguns valores (diâmetros, distâncias, temperaturas) foram arredondados para fins didáticos. Para trabalhos científicos, consulte as fontes primárias.
 

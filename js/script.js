@@ -451,7 +451,7 @@ class CosmosEngine {
         this.canvas.addEventListener('pointerup', e => this._onUp(e));
         addEventListener('resize', () => this._resize());
 
-        this._loop();
+        this.renderer.setAnimationLoop(() => this._loop());
     }
 
     _addLights() {
@@ -524,7 +524,8 @@ class CosmosEngine {
     buildLocalGroup(onSelect) {
         this.clearContent();
         Object.values(GALAXIES).forEach(g => {
-            const gal = this._makeSpiralGalaxy(g.color, 260 * g.scale, 18000);
+            const pointBudget = Math.max(2200, Math.floor(110000 / Math.max(1, Object.keys(GALAXIES).length)));
+            const gal = this._makeSpiralGalaxy(g.color, 260 * g.scale, pointBudget);
             gal.position.set(...g.position);
             gal.rotation.z = 0.35;
             this.content.add(gal);
@@ -822,8 +823,8 @@ class CosmosEngine {
     }
 
     _loop() {
-        requestAnimationFrame(() => this._loop());
         const dt = Math.min(this.clock.getDelta(), 0.06);
+        if (document.hidden) return;
 
         // Voo suave
         if (this.fly) {
@@ -937,6 +938,7 @@ function showInfo(body) {
     ).join('');
 
     const factsHtml = (body.facts || []).map(f => `<div class="fact">${f}</div>`).join('');
+    const qualityHtml = body.dataQuality ? `<div class="data-quality" data-status="${body.dataQuality.status || 'approximate'}"><strong>Confiabilidade dos dados:</strong> ${body.dataQuality.status || 'aproximada'}<p>${body.dataQuality.note || ''}</p></div>` : '';
     const sourcesHtml = (body.sources || []).map(source =>
         `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label || 'Fonte científica'} ↗</a>`
     ).join('');
@@ -947,6 +949,7 @@ function showInfo(body) {
     <div class="info-desc">${body.description}</div>
     ${statsHtml ? `<div class="info-stats">${statsHtml}</div>` : ''}
     ${factsHtml ? `<div class="facts-title">Curiosidades</div>${factsHtml}` : ''}
+    ${qualityHtml}
     ${sourcesHtml ? `<div class="facts-title">Fontes científicas</div><div class="source-list">${sourcesHtml}</div>` : ''}
   `;
     $('infopanel').classList.add('open');
@@ -957,6 +960,7 @@ function showGalaxyInfo(g) {
         `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`
     ).join('');
     const factsHtml = (g.facts || []).map(f => `<div class="fact">${f}</div>`).join('');
+    const qualityHtml = g.dataQuality ? `<div class="data-quality" data-status="${g.dataQuality.status || 'approximate'}"><strong>Confiabilidade dos dados:</strong> ${g.dataQuality.status || 'aproximada'}<p>${g.dataQuality.note || ''}</p></div>` : '';
     const sourcesHtml = (g.sources || []).map(source =>
         `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label || 'Fonte científica'} ↗</a>`
     ).join('');
@@ -967,6 +971,7 @@ function showGalaxyInfo(g) {
     <div class="info-desc">${g.description}</div>
     <div class="info-stats">${statsHtml}</div>
     ${factsHtml ? `<div class="facts-title">Curiosidades</div>${factsHtml}` : ''}
+    ${qualityHtml}
     ${sourcesHtml ? `<div class="facts-title">Fontes científicas</div><div class="source-list">${sourcesHtml}</div>` : ''}
   `;
     $('infopanel').classList.add('open');
@@ -1164,6 +1169,7 @@ function openQuiz() {
 function renderQuiz() {
     const card = $('modal-card');
     if (quizIndex >= QUIZ.length) {
+        if (window.Cosmos && window.Cosmos.progress) window.Cosmos.progress.recordQuiz({ score: quizScore, total: QUIZ.length });
         card.innerHTML = `
       <h3>🎉 Desafio concluído!</h3>
       <p class="q-sub">Você acertou ${quizScore} de ${QUIZ.length} perguntas.</p>

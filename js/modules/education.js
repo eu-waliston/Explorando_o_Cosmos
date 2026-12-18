@@ -24,9 +24,10 @@
     const render=()=>{
       const [id,title,desc]=tour[tourIndex];
       app.selectBody(id);
+      if(app.progress)app.progress.recordVisit(id);
       createPanel('Tour guiado · '+(tourIndex+1)+'/'+tour.length,'<p><strong>'+title+'</strong></p><p>'+desc+'</p><button id="tour-prev" '+(tourIndex===0?'disabled':'')+'>Anterior</button><button id="tour-next">'+(tourIndex===tour.length-1?'Concluir':'Próximo')+'</button><button id="tour-speak">🔊 Narrar etapa</button>');
       $('tour-prev').onclick=()=>{tourIndex=Math.max(0,tourIndex-1);render();};
-      $('tour-next').onclick=()=>{if(tourIndex===tour.length-1){$('education-panel').remove();return;}tourIndex++;render();};
+      $('tour-next').onclick=()=>{if(tourIndex===tour.length-1){if(app.progress)app.progress.recordTour();$('education-panel').remove();return;}tourIndex++;render();};
       $('tour-speak').onclick=()=>app.accessibility.speak(title+'. '+desc);
     };render();
   }

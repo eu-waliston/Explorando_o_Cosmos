@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore galáxias, estrelas, planetas e exoplanetas em uma experiência espacial 3D interativa e educativa.">
+<meta name="theme-color" content="#05060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cosmos Explorer — Explorador Espacial">
+<meta property="og:description" content="Uma jornada interativa pelo universo em 3D.">
+<meta property="og:locale" content="pt_BR">
 <title>Cosmos Explorer — Explorador Espacial</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -31,11 +37,16 @@
     <button id="tourbtn" type="button">🧭 Tour guiado</button>
     <button id="comparebtn" type="button">📏 Comparar tamanhos</button>
     <button id="timelinebtn" type="button">🕰️ Linha do tempo</button>
+    <button id="sciencebtn" type="button">🔭 Dados científicos</button>
+    <button id="progressbtn" type="button">🏅 Meu progresso</button>
+    <button id="resetviewbtn" type="button">🎥 Visão geral</button>
     <button id="languagebtn" type="button" aria-label="Mudar idioma">EN</button>
   </div>
   <button id="quizbtn" type="button">🎯 Desafio Cósmico</button>
 
   <div id="modal"><div class="modal-card" id="modal-card"></div></div>
+
+  <noscript><p class="noscript-warning">Ative o JavaScript para explorar o Cosmos Explorer.</p></noscript>
 
   <div id="loading">
     <div class="spinner"></div>
@@ -45,6 +56,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/webxr/VRButton.js"></script>
 <script src="js/script.js"></script>
 <script src="js/modules/astronomy-data.js"></script>
 <script src="js/modules/camera-manager.js"></script>
@@ -52,5 +64,9 @@
 <script src="js/modules/education.js"></script>
 <script src="js/modules/accessibility.js"></script>
 <script src="js/modules/app-enhancements.js"></script>
+<script src="js/modules/learning-progress.js"></script>
+<script src="js/modules/immersive.js"></script>
+<script src="js/modules/science-integrations.js"></script>
+<script src="js/modules/performance.js"></script>
 </body>
 </html>
