@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos Explorer — Explorador Espacial</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <header id="topbar">
+    <div class="brand">🌌 COSMOS EXPLORER</div>
+    <nav id="breadcrumb"></nav>
+  </header>
+
+  <aside id="sidebar">
+    <h2 id="sidebar-title">Explorar</h2>
+    <div id="nav-tree"></div>
+  </aside>
+
+  <aside id="infopanel">
+    <button class="info-close" id="info-close">×</button>
+    <div id="info-content"></div>
+  </aside>
+
+  <div id="hint">🖱️ <b>Arraste</b> para orbitar · <b>Scroll</b> para zoom · <b>Clique</b> em um objeto</div>
+  <button id="quizbtn">🎯 Desafio Cósmico</button>
+
+  <div id="modal"><div class="modal-card" id="modal-card"></div></div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Carregando universo…</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
