@@ -84,6 +84,24 @@
   }
 
   app.progress = { recordVisit, recordQuiz, recordTour, summary, openPanel };
+  const wrap = (name, callback) => {
+    const original = global[name];
+    if (typeof original !== 'function') return;
+    global[name] = function (id, ...args) {
+      const result = original.call(this, id, ...args);
+      callback(id, args);
+      return result;
+    };
+    if (app[name] === original) app[name] = global[name];
+  };
+  wrap('goGalaxy', id => recordVisit('galaxy:' + id));
+  wrap('goSystem', id => recordVisit('system:' + id));
+  wrap('selectBody', id => recordVisit('body:' + id));
+  const originalSelectMoon = global.selectMoon;
+  if (typeof originalSelectMoon === 'function') {
+    global.selectMoon = function (id, ...args) { const result = originalSelectMoon.call(this, id, ...args); recordVisit('moon:' + id); return result; };
+    app.selectMoon = global.selectMoon;
+  }
   const button = document.getElementById('progressbtn');
   if (button) button.addEventListener('click', openPanel);
 })(window);
