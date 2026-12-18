@@ -5,6 +5,7 @@
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-blue)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-black?logo=three.js)
+![Testes](https://img.shields.io/badge/testes-node--test-green)
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
@@ -56,8 +57,8 @@ O projeto é **100% estático** — não requer build, dependências ou servidor
 ### Método 1: Abrir diretamente
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/cosmos-explorer.git
-cd cosmos-explorer
+git clone https://github.com/eu-waliston/Explorando_o_Cosmos.git
+cd Explorando_o_Cosmos
 
 # Abra o arquivo index.html no navegador
 ```
@@ -297,9 +298,8 @@ copies or substantial portions of the Software.
 
 ## 👨‍🚀 Autor
 
-**Seu Nome**
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
-- LinkedIn: [seu-perfil](https://linkedin.com/in/seu-perfil)
+**Waliston Eurípedes**
+- GitHub: [@eu-waliston](https://github.com/eu-waliston)
 
 ---
 

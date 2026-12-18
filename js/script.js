@@ -957,6 +957,9 @@ function showGalaxyInfo(g) {
         `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`
     ).join('');
     const factsHtml = (g.facts || []).map(f => `<div class="fact">${f}</div>`).join('');
+    const sourcesHtml = (g.sources || []).map(source =>
+        `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label || 'Fonte científica'} ↗</a>`
+    ).join('');
 
     $('info-content').innerHTML = `
     <div class="info-title">${g.name}</div>
@@ -964,6 +967,7 @@ function showGalaxyInfo(g) {
     <div class="info-desc">${g.description}</div>
     <div class="info-stats">${statsHtml}</div>
     ${factsHtml ? `<div class="facts-title">Curiosidades</div>${factsHtml}` : ''}
+    ${sourcesHtml ? `<div class="facts-title">Fontes científicas</div><div class="source-list">${sourcesHtml}</div>` : ''}
   `;
     $('infopanel').classList.add('open');
 }
