@@ -46,4 +46,6 @@
   app.engine._resize();
   global.addEventListener('orientationchange',()=>setTimeout(()=>app.engine._resize(),120));
   global.Cosmos=Object.assign(app,{goGalaxy:global.goGalaxy,selectMoon:global.selectMoon});
+  // O catálogo é carregado depois do motor legado; redesenha a navegação com todos os registros.
+  if (typeof app.goHome === 'function') app.goHome();
 })(window);
