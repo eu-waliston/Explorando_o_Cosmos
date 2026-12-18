@@ -30,7 +30,7 @@
     ['canis-major-dwarf','Candidata de Cão Maior',0xd6a57c,[-180,-90,180],'~25.000 anos-luz']
   ];
   satellites.forEach(([id,name,color,position,distance])=>addGalaxy(id,{
-    name,type:'Galáxia Anã Esferoidal',color,position,scale:.12,
+    name,type:id==='canis-major-dwarf'?'Candidata — natureza debatida':'Galáxia Anã Esferoidal',color,position,scale:.12,
     stats:{'Distância aproximada da Terra':distance,'Grupo':'Grupo Local'},
     description:id==='canis-major-dwarf'?'A estrutura de Cão Maior foi proposta como uma galáxia anã próxima, mas sua natureza como galáxia independente é debatida. O catálogo a mantém identificada como candidata, não como satélite confirmado.':name+' é uma galáxia anã associada à vizinhança gravitacional da Via Láctea. Distâncias e classificações são apresentadas de forma didática.',
     facts:id==='canis-major-dwarf'?['A interpretação como galáxia anã é controversa; parte da estrutura pode estar associada ao disco deformado da Via Láctea.']:['Galáxias anãs ajudam a estudar a formação e evolução de estruturas maiores.'],
@@ -64,7 +64,8 @@
     dataQuality:{status:'confirmed',note:'Sistema com sete planetas confirmados; dados de parâmetros podem variar conforme a solução publicada.'}});
   const trappistPlanets=['b','c','d','e','f','g','h'];
   trappistPlanets.forEach((suffix,i)=>body('trappist-'+suffix,{name:'TRAPPIST-1 '+suffix.toUpperCase(),type:'Exoplaneta Rochoso',radius:.65+(i%3)*.12,distance:4+i*2,period:.8+i*.12,tilt:0,physical:{radiusEarth:[1.12,1.10,.79,.92,1.05,1.13,.76][i],orbitalPeriodDays:[1.5108,2.4218,4.0492,6.1010,9.2075,12.3524,18.7729][i]},dataQuality:{status:'confirmed',note:'Parâmetros físicos publicados no NASA Exoplanet Archive; tamanho e órbita 3D da cena são representações visuais, não escala real.'},color:[0x9a8f83,0xb59c83,0x8ca5b8,0x5d8ca8,0x9b8b78,0x7b9fba,0xaaa6a0][i],texture:i%2?'ice':'rocky',
-    stats:{'Sistema':'TRAPPIST-1','Órbita':'Planeta '+suffix.toUpperCase()},
+    stats:{'Sistema':'TRAPPIST-1','Raio físico':([1.12,1.10,.79,.92,1.05,1.13,.76][i]+' raios terrestres'),'Período orbital':([1.5108,2.4218,4.0492,6.1010,9.2075,12.3524,18.7729][i]+' dias')},
+    sources:[{label:'NASA Exoplanet Archive — TRAPPIST-1',url:'https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1'}],
     description:'Exoplaneta do sistema TRAPPIST-1. Propriedades atmosféricas e condições superficiais ainda são objeto de investigação.',
     facts:['A existência de água líquida depende de condições atmosféricas e climáticas ainda estudadas.']}));
   body('sagittarius-a-star',{name:'Sagitário A*',type:'Buraco Negro Supermassivo',radius:3.4,distance:0,period:0,tilt:0,color:0x4c3b69,texture:'gas',emissive:0x8a5cff,
@@ -85,7 +86,7 @@
     sources:[{label:'NASA Chandra',url:'https://chandra.harvard.edu/'}]});
   SYSTEMS.sirius={id:'sirius',galaxyId:'milky-way',name:'Sistema Sirius',starId:'sirius',description:'Sistema estelar binário próximo, com Sirius A e Sirius B.',bodies:['sirius','sirius-b']};
   SYSTEMS.trappist={id:'trappist',galaxyId:'milky-way',name:'Sistema TRAPPIST-1',starId:'trappist-star',description:'Sistema compacto com sete exoplanetas conhecidos.',bodies:['trappist-star',...trappistPlanets.map(x=>'trappist-'+x)]};
-  SYSTEMS['deep-space']={id:'deep-space',galaxyId:'milky-way',name:'Objetos do espaço profundo',starId:'sagittarius-a-star',description:'Modelos didáticos de um buraco negro supermassivo e nebulosas.',bodies:['sagittarius-a-star','orion-nebula','crab-nebula']};
+  SYSTEMS['deep-space']={id:'deep-space',kind:'collection',galaxyId:'milky-way',name:'Catálogo do espaço profundo',starId:'sagittarius-a-star',primaryBodyId:'sagittarius-a-star',description:'Coleção temática de objetos observacionais; não representa um sistema gravitacional. Inclui um buraco negro supermassivo e nebulosas.',bodies:['sagittarius-a-star','orion-nebula','crab-nebula']};
   GALAXIES['milky-way'].systems.push('sirius','trappist','deep-space');
   const sourceMap = {"mercurio":"https://science.nasa.gov/mercury/","venus":"https://science.nasa.gov/venus/","terra":"https://science.nasa.gov/earth/","marte":"https://science.nasa.gov/mars/","jupiter":"https://science.nasa.gov/jupiter/","saturno":"https://science.nasa.gov/saturn/","urano":"https://science.nasa.gov/uranus/","netuno":"https://science.nasa.gov/neptune/","sol":"https://science.nasa.gov/sun/","proxima":"https://exoplanets.nasa.gov/","proxima-b":"https://science.nasa.gov/exoplanets/","proxima-c":"https://science.nasa.gov/exoplanets/"};
   Object.entries(sourceMap).forEach(([id,url]) => {
