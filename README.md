@@ -185,7 +185,18 @@ Depois, adicione `'nova-sistema'` ao array `systems` da galáxia correspondente.
 
 ---
 
-## 🧭 Recursos desta evolução\n\n- Picking de galáxias, sistemas, planetas e luas.\n- Câmera e recursos WebGL com limites de pixel ratio e descarte no encerramento da página.\n- Catálogo ampliado com Nuvens de Magalhães, galáxias anãs, Sirius, TRAPPIST-1, Sagitário A* e nebulosas.\n- Tour guiado, narração por síntese de voz, comparador de raios visuais e linha do tempo cosmológica.\n- Navegação por teclado, foco visível, rótulos acessíveis, opção de movimento reduzido e layout móvel aprimorado.\n- Alternância de idioma para os principais controles da interface (PT-BR/EN).\n\n> Nota científica: tamanhos e posições no espaço 3D são representações didáticas, não modelos em escala. As fontes individuais disponíveis acompanham os objetos que possuem referências específicas.\n\n## 🗺️ Roadmap
+## 🧭 Recursos desta evolução
+
+- Picking de galáxias, sistemas, planetas e luas.
+- Câmera e recursos WebGL com limites de pixel ratio e descarte no encerramento da página.
+- Catálogo ampliado com Nuvens de Magalhães, galáxias anãs, Sirius, TRAPPIST-1, Sagitário A* e nebulosas.
+- Tour guiado, narração por síntese de voz, comparador de raios visuais e linha do tempo cosmológica.
+- Navegação por teclado, foco visível, rótulos acessíveis, opção de movimento reduzido e layout móvel aprimorado.
+- Alternância de idioma para os principais controles da interface (PT-BR/EN).
+
+> Nota científica: tamanhos e posições no espaço 3D são representações didáticas, não modelos em escala. As fontes individuais disponíveis acompanham os objetos que possuem referências específicas.
+
+## 🗺️ Roadmap
 
 ### ✅ Já implementado
 - [x] Motor 3D com Three.js
