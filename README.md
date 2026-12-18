@@ -80,9 +80,19 @@ Acesse `http://localhost:8000`.
 ## 🗂️ Estrutura do Projeto
 
 ```
-cosmos-explorer/
-├── index.html          # Aplicação completa (HTML + CSS + JS)
-└── README.md
+Explorando_o_Cosmos/
+├── index.html
+├── css/style.css
+├── js/script.js                 # Motor e integração principal
+├── js/modules/
+│   ├── astronomy-data.js        # Catálogo astronômico expandido
+│   ├── camera-manager.js
+│   ├── resource-manager.js
+│   ├── education.js
+│   ├── accessibility.js
+│   └── app-enhancements.js
+├── tests/smoke.test.js
+└── .github/workflows/ci.yml
 ```
 
 A aplicação mantém execução estática, mas organiza os recursos evolutivos em módulos independentes para facilitar manutenção e expansão.
