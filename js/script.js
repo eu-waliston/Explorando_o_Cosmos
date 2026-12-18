@@ -524,7 +524,8 @@ class CosmosEngine {
     buildLocalGroup(onSelect) {
         this.clearContent();
         Object.values(GALAXIES).forEach(g => {
-            const gal = this._makeSpiralGalaxy(g.color, 260 * g.scale, 18000);
+            const pointBudget = Math.max(2200, Math.floor(110000 / Math.max(1, Object.keys(GALAXIES).length)));
+            const gal = this._makeSpiralGalaxy(g.color, 260 * g.scale, pointBudget);
             gal.position.set(...g.position);
             gal.rotation.z = 0.35;
             this.content.add(gal);
