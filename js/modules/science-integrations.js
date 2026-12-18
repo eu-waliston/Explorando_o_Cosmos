@@ -41,7 +41,7 @@
     const panel = makePanel();
     status('Consultando o NASA Exoplanet Archive…');
     const results = clearResults();
-    const query = "select pl_name, pl_rade, pl_orbper, pl_orbsmax from pscomppars where hostname = 'TRAPPIST-1' and default_flag = 1 order by pl_name";
+    const query = "select pl_name, pl_rade, pl_orbper, pl_orbsmax from pscomppars where hostname = 'TRAPPIST-1' order by pl_name";
     const url = EXOPLANET_API + '?query=' + encodeURIComponent(query) + '&format=json';
     try {
       const response = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -90,6 +90,7 @@
         const metadata = item.data && item.data[0] ? item.data[0] : {};
         const preview = item.links && item.links.find(link => link.rel === 'preview');
         if (!preview || !/^https:\/\//.test(preview.href)) return;
+        try { if (!new URL(preview.href).hostname.endsWith('nasa.gov')) return; } catch (_) { return; }
         const card = document.createElement('article');
         card.className = 'science-image-card';
         const image = document.createElement('img');
