@@ -90,7 +90,7 @@
         const metadata = item.data && item.data[0] ? item.data[0] : {};
         const preview = item.links && item.links.find(link => link.rel === 'preview');
         if (!preview || !/^https:\/\//.test(preview.href)) return;
-        try { if (!new URL(preview.href).hostname.endsWith('nasa.gov')) return; } catch (_) { return; }
+        try { const host = new URL(preview.href).hostname; if (host !== 'nasa.gov' && !host.endsWith('.nasa.gov')) return; } catch (_) { return; }
         const card = document.createElement('article');
         card.className = 'science-image-card';
         const image = document.createElement('img');
