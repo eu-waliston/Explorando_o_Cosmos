@@ -684,3 +684,9 @@ button:focus-visible, a:focus-visible, .nav-item:focus-visible, #scene:focus-vis
     .science-table { font-size: 10px; }
     .progress-grid strong { font-size: 18px; }
 }
+
+.noscript-warning {
+    position: fixed; z-index: 200; inset: 12px 12px auto; padding: 14px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel-solid); color: var(--text); text-align: center;
+}
