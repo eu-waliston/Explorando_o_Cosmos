@@ -27,5 +27,5 @@
     },
     getRendererInfo(){return engine.renderer?engine.renderer.info.memory:null;}
   };
-  global.addEventListener('pagehide',event=>{if(!event.persisted)app.resourceManager.dispose();},{once:true});
+  global.addEventListener('pagehide',event=>{if(!event.persisted)app.resourceManager.dispose();});
 })(window);
