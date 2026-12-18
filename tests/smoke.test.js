@@ -3,7 +3,21 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../js/modules/astronomy-data.js'), 'utf8');
-const context = { window: { Cosmos: { GALAXIES: {}, SYSTEMS: {}, BODIES: {} } } };
+const bodyIds = ['sol','mercurio','venus','terra','marte','jupiter','saturno','urano','netuno','proxima','proxima-b','proxima-c'];
+const bodies = Object.fromEntries(bodyIds.map(id => [id, { id }]));
+bodies.terra.moons = [{ name: 'Lua', radius: 0.3, distance: 2.4 }];
+const context = { window: { Cosmos: {
+  GALAXIES: {
+    'milky-way': { id: 'milky-way', systems: ['solar', 'alpha-centauri'] },
+    andromeda: { id: 'andromeda', systems: [] },
+    triangulum: { id: 'triangulum', systems: [] }
+  },
+  SYSTEMS: {
+    solar: { id: 'solar', galaxyId: 'milky-way', starId: 'sol', bodies: bodyIds.slice(0, 9) },
+    'alpha-centauri': { id: 'alpha-centauri', galaxyId: 'milky-way', starId: 'proxima', bodies: bodyIds.slice(9) }
+  },
+  BODIES: bodies
+} } };
 vm.runInNewContext(source, context);
 const { GALAXIES, SYSTEMS, BODIES } = context.window.Cosmos;
 test('todos os sistemas referenciados por galáxias existem', () => {
